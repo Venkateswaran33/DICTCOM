@@ -67,28 +67,30 @@ def normalize(s):
 		for n in z2n:
 			s=s.replace(n,"#"+n) 
 	return s
-def dictshrink(l):
+def dictshrink(li):
+	if not li:
+		return ''
 	z2n='0123456789'
-	li = l.copy()
+	li.reverse()
 	le = len(li)
-	pos=0
-	s = ''
-	while pos<le-1:
+	k=li.pop()
+	s = [normalize(k)]
+	box=[k]
+	while len(li):
+		box.append(li.pop())
 		com=0
-		for i,j in zip(li[pos],li[pos+1]):
+		for i,j in zip(box[0],box[1]):
 			if i==j:
 				com+=1
 			else:
 				break
-		if pos==0:
-			s= normalize(li[pos])
-		dnl = str(len(li[pos]) - com)
-		s+=dnl
+		dnl = str(len(box[0]) - com)
+		s.append(dnl)
 		
-		anl = li[pos+1][com:]
+		anl = box[1][com:]
 		
 		if anl=='':
-			s+='/'
-		s+= normalize(anl)
-		pos+=1
-	return s
+			s.append('/')
+		s.append(normalize(anl))
+		box.pop(0)
+	return ''.join(s)
