@@ -31,7 +31,7 @@ def compress94():
     compressed_files = {}
     for name, content in file_contents.items():
         encoded = frdic(content, dic)
-        compressed_files[name] = encoded   # 🔥 NO BASE64
+        compressed_files[name] = encoded
 
     # STEP 4: compress dictionary (PLAIN TEXT)
     dict_string = extract.dictshrink(list(dic.keys()))
